@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitrine de serviços potenciais · ba.gov.br</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&display=swap">
+<style>
+/* Vitrine de serviços potenciais: mesmo cabeçalho e cores do painel de redirecionamentos; a prévia "como ficaria no ba.gov.br" usa o visual do multisites. Tema claro fixo, fundo branco. */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --sunk:#f5f6f8; --line:#dde2e8; --fg:#17212b; --muted:#5b6876;
+  --accent:#1f4fd1; --accent-soft:#e8eefc;
+  --presencial:#b45c0a; --presencial-soft:#fdefdf;
+  --sei:#4256d6; --sei-soft:#e9ecfd;
+  --hibrido:#7c4dcc; --hibrido-soft:#f2ebfd;
+  --digital:#1d7d3c; --digital-soft:#dcf2e3;
+  --alta:#c0262f; --alta-soft:#fdeaec; --media:#b45c0a; --media-soft:#fdefdf; --baixa:#64748b; --baixa-soft:#eef1f5; --conf:#7c4dcc; --conf-soft:#f2ebfd;
+  --shadow:0 1px 2px rgba(20,30,45,.07),0 1px 1px rgba(20,30,45,.04);
+  --f-display:"Sora","IBM Plex Sans",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-gov:"Nunito Sans",system-ui,sans-serif;
+  --navy:#062a5f; --blue:#0b4fc4; --blue-ink:#0a3f9c; --blue-soft:#eaf1ff;
+}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:inherit}
+svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.page{max-width:1320px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px)) 40px}
+
+/* Cabeçalho (igual ao painel) */
+.row1{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;justify-content:space-between;padding:20px 22px;border-radius:14px;color:#fff;
+  background:radial-gradient(120% 140% at 0% 0%,#2a64e8 0%,transparent 55%),linear-gradient(115deg,#0a2463 0%,#163fa8 48%,#1b74c9 100%);box-shadow:0 6px 20px rgba(16,48,120,.22)}
+.row1::before,.row1::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.row1::before{width:260px;height:260px;right:-60px;top:-130px;background:rgba(255,255,255,.08)}
+.row1::after{width:160px;height:160px;right:180px;bottom:-110px;background:rgba(255,255,255,.06)}
+.row1>*{position:relative;z-index:1}
+.lead{display:flex;align-items:center;gap:18px;min-width:0;flex-wrap:wrap}
+.logo{flex:none;display:block;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 4px 14px rgba(5,20,60,.25)}
+.logo img{display:block;width:132px;height:auto}
+.brand{display:flex;flex-direction:column;gap:4px;min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.eyebrow i{display:inline-flex;gap:3px}.eyebrow i b{width:7px;height:7px;border-radius:2px;background:#fff;opacity:.9}
+.eyebrow i b:nth-child(2){opacity:.6}.eyebrow i b:nth-child(3){opacity:.35}
+.brand h1{margin:0;font-family:var(--f-display);font-size:26px;font-weight:700;letter-spacing:-.015em;color:#fff}
+.brand h1 span{color:#9fd0ff}
+.brand p{margin:0;color:rgba(255,255,255,.82);font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:500;white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--sunk)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.row1 .btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.row1 .btn:hover{background:rgba(255,255,255,.26)}
+.row1 .btn.primary{background:#fff;color:#0f3aa8;border-color:#fff}
+
+/* Aviso de dados */
+.demo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:9px 14px;border-radius:10px;background:#fff8e1;border:1px solid #f3dc8c;color:#5a4300;font-size:12.5px}
+.demo b{font-weight:700}
+.demo .sp{flex:1}
+.demo button{border:0;background:none;color:#7a5800;text-decoration:underline;cursor:pointer;font-weight:600;padding:0}
+
+/* Indicadores */
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpi{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:3px;padding:12px 13px 11px;border-radius:12px;color:#fff;background:linear-gradient(135deg,var(--ec) 0%,color-mix(in srgb,var(--ec) 72%,#fff) 100%);box-shadow:0 3px 10px color-mix(in srgb,var(--ec) 28%,transparent);cursor:pointer;border:0;text-align:left}
+.kpi::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-28px;top:-34px;background:rgba(255,255,255,.14)}
+.kpi .l{font-size:11.5px;font-weight:600;line-height:1.25}
+.kpi .n{font-family:var(--f-display);font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:11px;color:rgba(255,255,255,.88)}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Destaques (vitrine) */
+.sec{margin-top:26px}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sechead h2{margin:0;font-family:var(--f-display);font-size:19px;letter-spacing:-.01em}
+.sechead p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.feats{grid-template-columns:1fr}}
+.feat{position:relative;overflow:hidden;border-radius:16px;padding:18px 18px 16px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:12px;border:0;text-align:left;
+  background:radial-gradient(130% 120% at 100% 0%,rgba(255,255,255,.18) 0%,transparent 50%),linear-gradient(140deg,#071f4f 0%,#0b3d91 60%,#1663c7 100%);box-shadow:0 8px 24px rgba(10,40,100,.22);transition:transform .15s,box-shadow .15s}
+.feat:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(10,40,100,.3)}
+.feat .org{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.85)}
+.feat .org b{font-family:var(--f-display);font-size:12px;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 9px;color:#fff}
+.feat h3{margin:0;font-family:var(--f-display);font-size:18px;line-height:1.25;font-weight:700}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.ba div{border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.3}
+.ba small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-bottom:2px}
+.ba .hoje{background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.35)}
+.ba .amanha{background:#fff;color:var(--blue-ink);font-weight:600}
+.ba .seta{align-self:center;font-size:18px;opacity:.85}
+.feat .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.feat .foot span{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* Filtros */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--sunk)}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:5px 10px;border-radius:6px;cursor:pointer;color:var(--muted);font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--fg);color:#fff}
+.bar select,.bar input{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}
+.bar input{flex:1 1 220px;max-width:340px}
+.bar .count{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+
+/* Catálogo */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow);cursor:pointer;text-align:left;transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--tc)}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--tc) 55%,var(--line));box-shadow:0 10px 24px rgba(20,40,80,.1)}
+.card .hd{display:flex;align-items:center;gap:10px}
+.card .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--tcs);color:var(--tc);flex:none}
+.card .ic svg{width:22px;height:22px}
+.card .og{min-width:0;flex:1}
+.card .og b{display:block;font-family:var(--f-display);font-size:13px}
+.card .og span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card h3{margin:0;font-size:15.5px;line-height:1.3;font-weight:700}
+.card p{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tg{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.tg.tipo{background:var(--tcs);color:var(--tc)}
+.tg.sim{background:var(--digital-soft);color:var(--digital)}
+.tg.nao{background:#fff;border:1px solid var(--line)}
+.tg.conf{background:var(--conf-soft);color:var(--conf);border:1px dashed var(--conf)}
+.card .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto;font-size:12px;color:var(--muted)}
+.prio{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--pc)}
+.prio i{display:inline-flex;gap:2px}.prio i b{width:6px;height:12px;border-radius:2px;background:var(--pc)}
+.prio i b.off{background:var(--line)}
+.plat{display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+
+/* Ficha (modal) */
+.ov{position:fixed;inset:0;background:rgba(10,16,24,.5);z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+.dlg{background:#fff;border-radius:16px;width:min(1180px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden}
+.dlg>header{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dlg>header .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--tcs);color:var(--tc);flex:none}
+.dlg>header .ic svg{width:26px;height:26px}
+.dlg>header h2{margin:0;font-family:var(--f-display);font-size:20px;line-height:1.25}
+.dlg>header p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.dlg>header .x{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:18px;flex:none}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0}
+@media (max-width:960px){.body{grid-template-columns:1fr}}
+.ficha{padding:18px 20px 22px;display:flex;flex-direction:column;gap:16px}
+.ficha h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ficha p{margin:0}
+.flds{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.flds div{background:#fff;padding:8px 11px;min-width:0}
+.flds small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.flds div:last-child:nth-child(odd){grid-column:1/-1}
+.flds span{display:block;font-weight:600;overflow-wrap:anywhere}
+.desc{background:var(--sunk);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.desc b{display:block;font-size:12.5px;margin-bottom:2px}
+.notas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nota{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.nota small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.nota .m{display:flex;gap:3px;margin-top:5px}.nota .m b{flex:1;height:6px;border-radius:3px;background:var(--line)}.nota .m b.on{background:var(--accent)}
+.dec{display:flex;flex-direction:column;gap:4px;border-left:3px solid var(--accent);padding:4px 0 4px 12px}
+.steps{display:flex;gap:4px;flex-wrap:wrap}
+.steps span{font-size:11.5px;padding:4px 9px;border-radius:999px;background:var(--sunk);color:var(--muted);font-weight:600}
+.steps span.on{background:var(--accent);color:#fff}
+.steps span.done{background:var(--accent-soft);color:var(--accent)}
+.lk{color:var(--accent);font-weight:600;text-decoration:none}.lk:hover{text-decoration:underline}
+
+/* Prévia ba.gov.br (visual do multisites) */
+.prev{background:#eef2f8;padding:18px 20px 22px;border-left:1px solid var(--line)}
+@media (max-width:960px){.prev{border-left:0;border-top:1px solid var(--line)}}
+.prev .lab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.prev .lab em{font-style:normal;background:#ffd54a;color:#3a2c00;border-radius:5px;padding:2px 7px;letter-spacing:.02em;text-transform:none}
+.browser{border-radius:12px;overflow:hidden;background:#f4f7fb;box-shadow:0 10px 30px rgba(10,30,70,.16);border:1px solid #d6deea;font-family:var(--f-gov);color:#1b2738}
+.chrome{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#e4e9f1}
+.chrome i{width:9px;height:9px;border-radius:50%;background:#c3cbd8}
+.chrome .url{flex:1;margin-left:8px;background:#fff;border-radius:6px;padding:3px 10px;font-size:11.5px;color:#5d6879;font-family:var(--f-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gbar{background:var(--navy);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:6px 14px;display:flex;gap:12px}
+.gbar span:last-child{margin-left:auto;opacity:.8}
+.ghdr{background:#fff;display:flex;align-items:center;gap:14px;padding:9px 14px;border-bottom:1px solid #e1e7f0}
+.ghdr img{height:26px;width:auto}
+.ghdr nav{margin-left:auto;display:flex;gap:12px;font-size:10.5px;font-weight:800;color:var(--blue-ink);text-transform:uppercase}
+.ghdr .ent{background:var(--blue);color:#fff;border-radius:999px;padding:4px 12px;font-size:10px;font-weight:800;text-transform:uppercase}
+.gmain{padding:12px 16px 18px}
+.gcrumb{font-size:11px;color:#5d6879}.gcrumb b{color:var(--blue);font-weight:700}
+.gcard{background:#fff;border:1px solid #e1e7f0;border-radius:12px;box-shadow:0 4px 18px rgba(12,40,90,.07);padding:16px;margin-top:10px}
+.gtop{display:flex;gap:14px;align-items:flex-start}
+.gtop .gi{width:52px;height:52px;border-radius:13px;background:var(--blue-soft);color:var(--blue-ink);display:grid;place-items:center;flex:none}
+.gtop .gi svg{width:30px;height:30px;stroke-width:1.5}
+.geb{font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#178a45;margin:0}
+.gtop h3{margin:2px 0 3px;font-size:19px;line-height:1.15;font-weight:900;color:var(--blue-ink)}
+.gtop p{margin:0;color:#5d6879;font-size:12px}
+.gtags{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.gtags span{font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;border-radius:5px;padding:3px 7px;background:#e6f5ec;color:#11683a}
+.gtags span.b{background:var(--blue-soft);color:var(--blue-ink)}
+.gbtns{display:flex;gap:8px;flex-wrap:wrap}
+.gbtn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;background:var(--blue);color:#fff;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.03em;border:1.5px solid var(--blue)}
+.gbtn.o{background:#fff;color:var(--blue-ink)}
+.gsec{margin-top:14px}
+.gsec h5{margin:0 0 5px;font-size:13px;font-weight:900;color:var(--blue-ink)}
+.gsec p{margin:0;font-size:12px;color:#374355}
+.gsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.gsteps div{background:#f4f7fb;border-radius:10px;padding:9px;font-size:11px;color:#374355}
+.gsteps b{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--blue-soft);color:var(--blue);font-weight:900;margin-bottom:5px}
+.gnote{margin-top:12px;display:flex;gap:8px;background:var(--blue-soft);border:1px solid #cfdcf7;color:#1a3d85;border-radius:10px;padding:9px 11px;font-size:11px}
+.antes{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:14px;align-items:stretch}
+.antes div{border-radius:10px;padding:10px 12px;font-size:12.5px;background:#fff;border:1px solid var(--line)}
+.antes small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.antes .dep{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-ink);font-weight:600}
+.antes .s{align-self:center;color:var(--muted);font-size:18px}
+
+/* Como alimentar / importar */
+.dlg.sm{width:min(820px,100%)}
+.pad{padding:18px 20px}
+.pad h3{margin:16px 0 6px;font-family:var(--f-display);font-size:15px}
+.pad h3:first-child{margin-top:0}
+.pad p,.pad li{color:#2b3a4a}
+table.cols{width:100%;border-collapse:collapse;font-size:12.5px}
+table.cols th,table.cols td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.cols th{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+table.cols code{font-family:var(--f-mono);font-size:12px;background:var(--sunk);padding:1px 5px;border-radius:4px}
+textarea.csv{width:100%;min-height:160px;font-family:var(--f-mono);font-size:12px;padding:10px;border:1px solid var(--line);border-radius:8px}
+.dlg footer{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 20px 16px;border-top:1px solid var(--line)}
+.dlg footer .sp{flex:1}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--fg);color:#fff;padding:9px 14px;border-radius:8px;z-index:30;font-size:13px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="row1">
+    <div class="lead">
+      <a class="logo" href="https://www.ba.gov.br" target="_blank" rel="noopener noreferrer" title="Abrir a plataforma ba.gov.br"><img src="data:image/png;base64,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" alt="ba.gov.br"></a>
+      <div class="brand">
+        <span class="eyebrow"><i aria-hidden="true"><b></b><b></b><b></b></i>Mapeamento de serviços · MGTD/SAEB</span>
+        <h1>Vitrine de serviços <span>potenciais</span></h1>
+        <p>Serviços dos órgãos do Estado que podem chegar ao ba.gov.br: de onde vêm, como funcionam hoje e como ficariam na plataforma</p>
+      </div>
+    </div>
+    <div class="acts">
+      <a class="btn" href="index.html">Redirecionamentos</a>
+      <a class="btn" href="multisites.html">Multisites</a>
+      <button class="btn" type="button" id="btnComo">Como alimentar</button>
+      <button class="btn primary" type="button" id="btnImp">Importar do Coda</button>
+    </div>
+  </div>
+
+  <div class="demo" id="demo"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="sec" id="secFeat">
+    <div class="sechead">
+      <div><h2>Em destaque</h2><p>Serviços com maior potencial de transformação: como são hoje e como ficariam no ba.gov.br</p></div>
+    </div>
+    <div class="feats" id="feats"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead">
+      <div><h2>Catálogo de serviços candidatos</h2><p>Clique num serviço para ver a ficha completa e a prévia da página no ba.gov.br</p></div>
+    </div>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Tipo" id="segTipo"></div>
+      <select id="fOrg" aria-label="Órgão"></select>
+      <select id="fPrio" aria-label="Prioridade">
+        <option value="">Toda prioridade</option><option>Alta</option><option>Média</option><option>Baixa</option><option>A confirmar</option>
+      </select>
+      <select id="fEnt" aria-label="Entidade">
+        <option value="">PF e PJ</option><option value="PF">Pessoa física</option><option value="PJ">Pessoa jurídica</option>
+      </select>
+      <select id="fOrd" aria-label="Ordenar">
+        <option value="prio">Ordenar: prioridade</option><option value="dem">Ordenar: demanda</option><option value="org">Ordenar: órgão</option><option value="nome">Ordenar: nome</option>
+      </select>
+      <input type="search" id="q" placeholder="Buscar serviço, órgão, plataforma…" aria-label="Buscar">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</div>
+<div id="modal"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ============================================================
+   DADOS
+   Cada serviço é uma linha da tabela do Coda. Os nomes das chaves abaixo
+   correspondem às colunas sugeridas (ver "Como alimentar").
+   Os itens abaixo são DADOS DE DEMONSTRAÇÃO, montados a partir dos exemplos
+   do documento de mapeamento: conferir nomes, tipos e descrições no Guia.
+   ============================================================ */
+const SEMENTE = [
+  {id:"suprev-certidao", orgao:"SUPREV", orgaoNome:"Superintendência de Previdência (SAEB)", unidade:"Postos CEPREV", area:"Previdência",
+   nome:"Solicitar Certidão Negativa de Benefício Previdenciário", esfera:"Estadual", noBagov:"Não", tipo:"Presencial", digitalizado:"Não",
+   entidade:"PF", publico:"Cidadão; Servidor público", plataforma:"Atendimento no balcão dos postos CEPREV",
+   objetivo:"Emitir certidão que informa se a pessoa recebe ou não benefício previdenciário (aposentadoria ou pensão) pelo regime de previdência do Estado. É pedida, por exemplo, para posse em cargo público ou acúmulo de benefícios.",
+   forma:"O cidadão comparece a um posto CEPREV com documento de identificação e CPF e faz o pedido no balcão.",
+   prioridade:"Alta", demanda:"", demandaFonte:"", situacao:"Em priorização", destaque:"Sim", aConfirmar:"Não",
+   volume:5, amplitude:4, resultado:5, automacao:5, arquitetura:4, software:4,
+   decisao:"Seguir para a metodologia", barreiras:"Nenhuma", justificativa:"Emissão de documento padronizado, com forte potencial de emissão automática online.", linkGuia:""},
+  {id:"detran-reexame", orgao:"DETRAN-BA", orgaoNome:"Departamento Estadual de Trânsito", unidade:"Habilitação", area:"Trânsito",
+   nome:"Solicitar Reexame", esfera:"Estadual", noBagov:"Não", tipo:"Presencial", digitalizado:"Não",
+   entidade:"PF", publico:"Cidadão", plataforma:"Postos SAC / atendimento DETRAN",
+   objetivo:"Permite ao candidato pedir uma nova avaliação quando discorda do resultado de um exame do processo de habilitação.",
+   forma:"Pedido presencial com agendamento no SAC.",
+   prioridade:"Alta", demanda:"", demandaFonte:"Planilha dos serviços mais agendados no SAC", situacao:"Mapeado", destaque:"Sim", aConfirmar:"Não",
+   volume:5, amplitude:3, resultado:4, automacao:3, arquitetura:3, software:3,
+   decisao:"Seguir com ressalvas", barreiras:"Organizacional", justificativa:"Alta demanda no SAC; depende de alinhamento com o DETRAN sobre a agenda dos exames.", linkGuia:""},
+  {id:"planserv-manifestacao", orgao:"Planserv", orgaoNome:"Planserv (SAEB)", unidade:"Ouvidoria", area:"Saúde",
+   nome:"Registrar Manifestação no Planserv", esfera:"Estadual", noBagov:"Não", tipo:"Híbrido", digitalizado:"Não",
+   entidade:"PF", publico:"Servidor público", plataforma:"Central telefônica e atendimento presencial",
+   objetivo:"Canal para o beneficiário registrar reclamação, sugestão, elogio ou denúncia sobre o atendimento do plano.",
+   forma:"Por telefone, e-mail ou presencialmente, sem sistema estruturado de acompanhamento.",
+   prioridade:"Média", demanda:"", demandaFonte:"", situacao:"Mapeado", destaque:"Não", aConfirmar:"Não",
+   volume:4, amplitude:3, resultado:3, automacao:4, arquitetura:4, software:3,
+   decisao:"", barreiras:"", justificativa:"", linkGuia:""},
+  {id:"cerb-poco", orgao:"CERB", orgaoNome:"Companhia de Engenharia Hídrica e de Saneamento da Bahia", unidade:"", area:"Infraestrutura",
+   nome:"Solicitar perfuração de poço tubular", esfera:"Estadual", noBagov:"Não", tipo:"SEI", digitalizado:"Não",
+   entidade:"PF/PJ", publico:"Cidadão; Empresa", plataforma:"Ofício e processo no SEI",
+   objetivo:"Pedido de perfuração de poço para abastecimento de água em comunidades, feito por associações, prefeituras ou moradores.",
+   forma:"Envio de ofício à CERB, que abre processo no SEI para análise técnica.",
+   prioridade:"Média", demanda:"", demandaFonte:"", situacao:"Mapeado", destaque:"Sim", aConfirmar:"Não",
+   volume:3, amplitude:4, resultado:5, automacao:2, arquitetura:3, software:3,
+   decisao:"", barreiras:"", justificativa:"", linkGuia:""},
+  {id:"ipac-visita", orgao:"IPAC", orgaoNome:"Instituto do Patrimônio Artístico e Cultural da Bahia", unidade:"Museus", area:"Cultura",
+   nome:"Solicitar visita mediada a museu", esfera:"Estadual", noBagov:"Não", tipo:"Presencial", digitalizado:"Não",
+   entidade:"PF/PJ", publico:"Cidadão; Escolas e grupos", plataforma:"E-mail e telefone dos museus",
+   objetivo:"Agendamento de visita guiada para grupos, escolas e instituições nos museus administrados pelo IPAC.",
+   forma:"Contato por e-mail ou telefone com o museu, sem sistema de agendamento.",
+   prioridade:"Média", demanda:"", demandaFonte:"", situacao:"Mapeado", destaque:"Não", aConfirmar:"Não",
+   volume:2, amplitude:3, resultado:3, automacao:5, arquitetura:4, software:4,
+   decisao:"", barreiras:"", justificativa:"", linkGuia:""},
+  {id:"sufotur-patrocinio", orgao:"SUFOTUR", orgaoNome:"Superintendência de Fomento ao Turismo (SETUR)", unidade:"", area:"Turismo",
+   nome:"Solicitar patrocínio para eventos", esfera:"Estadual", noBagov:"Não", tipo:"SEI", digitalizado:"Não",
+   entidade:"PJ", publico:"Empresa; Entidades", plataforma:"Edital / processo no SEI",
+   objetivo:"Indício de serviço de patrocínio a eventos turísticos para empresas e entidades. A confirmar se é um pedido contínuo ou um fluxo de edital.",
+   forma:"A confirmar com o órgão.",
+   prioridade:"A confirmar", demanda:"", demandaFonte:"", situacao:"Mapeado", destaque:"Não", aConfirmar:"Sim",
+   volume:"", amplitude:"", resultado:"", automacao:"", arquitetura:"", software:"",
+   decisao:"", barreiras:"Legal", justificativa:"Pode ser fluxo de edital, não pedido contínuo.", linkGuia:""},
+  {id:"setre-vagas", orgao:"SETRE", orgaoNome:"Secretaria do Trabalho, Emprego, Renda e Esporte", unidade:"", area:"Trabalho e renda",
+   nome:"Consultar Vagas de Emprego", esfera:"Estadual", noBagov:"Sim", tipo:"Digital", digitalizado:"Sim",
+   entidade:"PF", publico:"Cidadão", plataforma:"Sistema online da SETRE",
+   objetivo:"Consulta das vagas de emprego disponíveis nas unidades de intermediação de mão de obra do Estado.",
+   forma:"Consulta online.",
+   prioridade:"Baixa", demanda:"", demandaFonte:"", situacao:"No ba.gov.br", destaque:"Não", aConfirmar:"Não",
+   volume:4, amplitude:4, resultado:3, automacao:3, arquitetura:3, software:3,
+   decisao:"", barreiras:"", justificativa:"Já digital; exemplo de serviço que já está na plataforma.", linkGuia:""}
+];
+
+const TIPOS = ["Presencial","SEI","Híbrido","Digital"];
+const TIPO_CSS = {Presencial:"presencial", SEI:"sei", "Híbrido":"hibrido", Digital:"digital"};
+const PRIO = {"Alta":3,"Média":2,"Baixa":1,"A confirmar":0};
+const PRIO_CSS = {"Alta":"alta","Média":"media","Baixa":"baixa","A confirmar":"conf"};
+const SITUACOES = ["Mapeado","Em priorização","Aprovado","Na equipe de negócio","No ba.gov.br"];
+const CRIT = [["volume","Volume"],["amplitude","Amplitude"],["resultado","Resultado"],["automacao","Automação"],["arquitetura","Arquitetura"],["software","Software"]];
+
+/* Colunas aceitas no CSV do Coda: nome da coluna (sem acento, minúsculo) -> chave */
+const COLS = [
+  ["orgao","Órgão (sigla)","SUPREV", ["orgao","sigla","orgao sigla","sigla do orgao"]],
+  ["orgaoNome","Nome do órgão","Superintendência de Previdência", ["nome do orgao","orgao nome","orgao (nome)"]],
+  ["unidade","Unidade responsável","Postos CEPREV", ["unidade","unidade responsavel"]],
+  ["nome","Nome do serviço (exato do Guia)","Solicitar Certidão…", ["nome do servico","servico","nome"]],
+  ["area","Área / categoria","Previdência", ["area","categoria"]],
+  ["esfera","Esfera","Estadual · Municipal · Federal", ["esfera"]],
+  ["noBagov","No BA.GOV","Sim · Não · Informativo · Agendamento · Serviço", ["no ba.gov","no bagov","ba.gov","no ba gov"]],
+  ["tipo","Tipo","Presencial · Digital · SEI · Híbrido", ["tipo","tipo de atendimento"]],
+  ["digitalizado","Digitalizado","Sim · Não", ["digitalizado"]],
+  ["entidade","Entidade","PF · PJ · PF/PJ", ["entidade"]],
+  ["publico","Público-alvo","Cidadão; Servidor público; Empresa", ["publico","publico-alvo","publico alvo"]],
+  ["plataforma","Plataforma atual","Balcão CEPREV, SEI, site do órgão…", ["plataforma","plataforma atual"]],
+  ["objetivo","1. Objetivo do serviço e como solicitar","texto", ["objetivo","descricao","1. objetivo do servico e como solicitar","objetivo do servico"]],
+  ["forma","2. Forma de solicitação","texto", ["forma","forma de solicitacao","2. forma de solicitacao"]],
+  ["prioridade","Prioridade","Alta · Média · Baixa · A confirmar", ["prioridade","potencial"]],
+  ["situacao","Situação","Mapeado · Em priorização · Aprovado · Na equipe de negócio · No ba.gov.br", ["situacao","status"]],
+  ["destaque","Destaque na vitrine","Sim · Não", ["destaque","destaque na vitrine"]],
+  ["aConfirmar","A confirmar","Sim · Não", ["a confirmar","confirmar"]],
+  ["demanda","Demanda (nº)","1250", ["demanda","agendamentos"]],
+  ["demandaFonte","Fonte da demanda","Planilha SAC 2026", ["fonte da demanda"]],
+  ["volume","Nota Volume","0 a 5", ["volume","nota volume"]],
+  ["amplitude","Nota Amplitude","0 a 5", ["amplitude","nota amplitude"]],
+  ["resultado","Nota Resultado","0 a 5", ["resultado","nota resultado"]],
+  ["automacao","Nota Automação","0 a 5", ["automacao","nota automacao"]],
+  ["arquitetura","Nota Arquitetura","0 a 5", ["arquitetura","nota arquitetura"]],
+  ["software","Nota Software","0 a 5", ["software","nota software"]],
+  ["decisao","Decisão","Seguir para a metodologia · Seguir com ressalvas · Não seguir", ["decisao"]],
+  ["barreiras","Barreiras","Legal · Tecnológica · Organizacional · Nenhuma", ["barreiras","barreira"]],
+  ["justificativa","Justificativa","texto curto", ["justificativa"]],
+  ["linkGuia","Link no Guia de Serviços","https://servicos.ba.gov.br/…", ["link","link guia","link no guia","link no guia de servicos","guia"]],
+  ["id","ID (opcional)","suprev-certidao", ["id","id guia","id do servico"]]
+];
+
+/* ============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const yes = v => /^(sim|s|yes|true|1|x)$/i.test(String(v||"").trim());
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,3200)}
+function href(u){u=String(u||"").trim(); if(!u)return ""; if(!/^https?:\/\//i.test(u))u="https://"+u; return u}
+function slug(s){return norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)}
+
+const KEY="vitrine-servicos";
+let DATA = SEMENTE, FONTE = "demo";
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&Array.isArray(s.itens)&&s.itens.length){DATA=s.itens;FONTE=s.fonte||"importado";}}catch(e){}
+const UI={tipo:"todos",org:"",prio:"",ent:"",ord:"prio",q:"",extra:null};
+
+function tipoOf(s){const t=norm(s.tipo); return TIPOS.find(x=>norm(x)===t)||"Presencial"}
+function cssVars(s){const c=TIPO_CSS[tipoOf(s)]; return `--tc:var(--${c});--tcs:var(--${c}-soft)`}
+function prioOf(s){const p=norm(s.prioridade); return Object.keys(PRIO).find(x=>norm(x)===p)||(yes(s.aConfirmar)?"A confirmar":"Média")}
+function noBa(s){const v=norm(s.noBagov); return v && v!=="nao"}
+function nota(s){const v=CRIT.map(([k])=>Number(s[k])).filter(n=>!isNaN(n)&&String(n)!=="" ); return v}
+
+/* Ícones simples por área */
+const IC = {
+  "previdencia":'<path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/>',
+  "transito":'<path d="M5 17h14M6 17l1.5-6h9L18 17"/><circle cx="8" cy="18.5" r="1.5"/><circle cx="16" cy="18.5" r="1.5"/><path d="M8 11l1-3h6l1 3"/>',
+  "saude":'<path d="M12 21s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.6-7 10-7 10z"/><path d="M12 9v5M9.5 11.5h5"/>',
+  "infraestrutura":'<path d="M12 3c3 4 5 6.7 5 9.5A5 5 0 017 12.5C7 9.7 9 7 12 3z"/><path d="M12 21v-3"/>',
+  "cultura":'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+  "turismo":'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  "trabalho e renda":'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>',
+  "_":'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'
+};
+const icon = s => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[norm(s.area)]||IC._}</svg>`;
+
+/* Como ficaria no ba.gov.br: texto "amanhã" por tipo */
+function amanha(s){
+  if(noBa(s)) return "Já está no ba.gov.br";
+  const t=tipoOf(s);
+  if(t==="Presencial") return "Pedido online, com acompanhamento, sem ir ao balcão";
+  if(t==="SEI") return "Formulário simples no ba.gov.br, sem peticionamento no SEI";
+  if(t==="Híbrido") return "Etapas digitais reunidas num só lugar";
+  return "Acesso único com a conta gov.br";
+}
+function hoje(s){return `${tipoOf(s)} · ${s.plataforma||"plataforma a mapear"}`}
+
+/* ============================================================ */
+function filtered(){
+  const q=norm(UI.q);
+  let r=DATA.filter(s=>{
+    if(UI.tipo!=="todos" && tipoOf(s)!==UI.tipo) return false;
+    if(UI.org && s.orgao!==UI.org) return false;
+    if(UI.prio && prioOf(s)!==UI.prio) return false;
+    if(UI.ent && !String(s.entidade||"").toUpperCase().includes(UI.ent)) return false;
+    if(UI.extra && !UI.extra(s)) return false;
+    if(q){const h=norm([s.nome,s.orgao,s.orgaoNome,s.unidade,s.plataforma,s.objetivo,s.area,s.publico].join(" ")); if(!q.split(/\s+/).every(w=>h.includes(w))) return false;}
+    return true;
+  });
+  const by={
+    prio:(a,b)=>PRIO[prioOf(b)]-PRIO[prioOf(a)] || (Number(b.demanda)||0)-(Number(a.demanda)||0) || a.nome.localeCompare(b.nome,"pt-BR"),
+    dem:(a,b)=>(Number(b.demanda)||0)-(Number(a.demanda)||0) || PRIO[prioOf(b)]-PRIO[prioOf(a)],
+    org:(a,b)=>String(a.orgao).localeCompare(b.orgao,"pt-BR")||a.nome.localeCompare(b.nome,"pt-BR"),
+    nome:(a,b)=>a.nome.localeCompare(b.nome,"pt-BR")
+  };
+  return r.sort(by[UI.ord]);
+}
+
+function prioHTML(s){
+  const p=prioOf(s), n=PRIO[p];
+  return `<span class="prio" style="--pc:var(--${PRIO_CSS[p]})"><i>${[1,2,3].map(k=>`<b class="${k<=n?"":"off"}"></b>`).join("")}</i>${esc(p)}</span>`;
+}
+function tagsHTML(s){
+  const t=[`<span class="tg tipo">${esc(tipoOf(s))}</span>`];
+  t.push(noBa(s)?`<span class="tg sim">No BA.GOV: ${esc(s.noBagov)}</span>`:`<span class="tg nao">Fora do BA.GOV</span>`);
+  if(s.entidade) t.push(`<span class="tg">${esc(s.entidade)}</span>`);
+  String(s.publico||"").split(/[;,]/).map(x=>x.trim()).filter(Boolean).slice(0,2).forEach(p=>t.push(`<span class="tg">${esc(p)}</span>`));
+  if(yes(s.aConfirmar)) t.push(`<span class="tg conf">A confirmar</span>`);
+  return t.join("");
+}
+
+function renderKpis(){
+  const n=DATA.length, orgs=new Set(DATA.map(s=>s.orgao)).size;
+  const ct=t=>DATA.filter(s=>tipoOf(s)===t).length;
+  const fora=DATA.filter(s=>!noBa(s)).length, alta=DATA.filter(s=>prioOf(s)==="Alta").length;
+  const k=[
+    ["#0b3d91","Serviços mapeados",n,`em ${orgs} órgão${orgs===1?"":"s"}`,()=>null],
+    ["#b45c0a","Presenciais",ct("Presencial"),"oportunidade de digitalizar",()=>s=>tipoOf(s)==="Presencial"],
+    ["#4256d6","Via SEI",ct("SEI"),"peticionamento eletrônico",()=>s=>tipoOf(s)==="SEI"],
+    ["#7c4dcc","Híbridos",ct("Híbrido"),"etapas digitais e presenciais",()=>s=>tipoOf(s)==="Híbrido"],
+    ["#c0262f","Prioridade alta",alta,"prontos para a metodologia",()=>s=>prioOf(s)==="Alta"],
+    ["#1d7d3c","Fora do BA.GOV",fora,`${n-fora} já na plataforma`,()=>s=>!noBa(s)]
+  ];
+  $("#kpis").innerHTML=k.map((x,i)=>`<button class="kpi" type="button" data-k="${i}" style="--ec:${x[0]}"><span class="l">${x[1]}</span><span class="n">${x[2]}</span><span class="d">${x[3]}</span></button>`).join("");
+  $("#kpis").querySelectorAll(".kpi").forEach(b=>b.onclick=()=>{UI.extra=k[b.dataset.k][4](); UI.tipo="todos"; renderSeg(); renderGrid(); document.querySelector(".bar").scrollIntoView({behavior:"smooth"}); if(UI.extra) toast(`Filtro: ${k[b.dataset.k][1]}`);});
+}
+
+function renderFeats(){
+  let f=DATA.filter(s=>yes(s.destaque));
+  if(!f.length) f=[...DATA].filter(s=>!noBa(s)).sort((a,b)=>PRIO[prioOf(b)]-PRIO[prioOf(a)]);
+  f=f.slice(0,3);
+  $("#secFeat").hidden=!f.length;
+  $("#feats").innerHTML=f.map(s=>`<button class="feat" type="button" data-id="${esc(s.id)}">
+    <div class="org"><b>${esc(s.orgao)}</b>${esc(s.unidade||s.orgaoNome||"")}</div>
+    <h3>${esc(s.nome)}</h3>
+    <div class="ba"><div class="hoje"><small>Hoje</small>${esc(hoje(s))}</div><span class="seta" aria-hidden="true">→</span><div class="amanha"><small>No ba.gov.br</small>${esc(amanha(s))}</div></div>
+    <div class="foot"><span>Ver como ficaria</span>${prioHTML(s).replace('--pc:var(--','--pc:var(--x').replace(/--pc:var\(--x[a-z]+\)/,"--pc:#fff")}</div>
+  </button>`).join("");
+  $("#feats").querySelectorAll(".feat").forEach(b=>b.onclick=()=>openFicha(b.dataset.id));
+}
+
+function renderSeg(){
+  const opts=["todos",...TIPOS];
+  $("#segTipo").innerHTML=opts.map(t=>`<button type="button" data-t="${t}" aria-pressed="${UI.tipo===t}">${t==="todos"?"Todos":t}</button>`).join("");
+  $("#segTipo").querySelectorAll("button").forEach(b=>b.onclick=()=>{UI.tipo=b.dataset.t;UI.extra=null;renderSeg();renderGrid()});
+}
+function renderOrgSelect(){
+  const orgs=[...new Set(DATA.map(s=>s.orgao))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  $("#fOrg").innerHTML=`<option value="">Todos os órgãos</option>`+orgs.map(o=>`<option ${o===UI.org?"selected":""}>${esc(o)}</option>`).join("");
+}
+
+function renderGrid(){
+  const r=filtered();
+  $("#count").textContent=`${r.length} de ${DATA.length} serviço${DATA.length===1?"":"s"}`;
+  $("#grid").innerHTML=r.length? r.map(s=>`<button class="card" type="button" data-id="${esc(s.id)}" style="${cssVars(s)}">
+    <div class="hd"><span class="ic">${icon(s)}</span><span class="og"><b>${esc(s.orgao)}</b><span>${esc([s.unidade,s.orgaoNome].filter(Boolean).join(" · "))}</span></span></div>
+    <h3>${esc(s.nome)}</h3>
+    <p>${esc(s.objetivo)}</p>
+    <div class="tags">${tagsHTML(s)}</div>
+    <div class="ft"><span class="plat" title="Plataforma atual">${esc(s.plataforma||"Plataforma a mapear")}</span>${prioHTML(s)}</div>
+  </button>`).join("") : `<div class="empty">Nenhum serviço com esses filtros.</div>`;
+  $("#grid").querySelectorAll(".card").forEach(b=>b.onclick=()=>openFicha(b.dataset.id));
+}
+
+function renderDemo(){
+  const n=DATA.length;
+  $("#demo").innerHTML = FONTE==="demo"
+    ? `<b>Dados de demonstração.</b><span>Os ${n} serviços abaixo são exemplos do mapeamento (conferir nomes e descrições no Guia de Serviços). Use <b>Importar do Coda</b> para carregar a tabela real.</span><span class="sp"></span>`
+    : `<b>${n} serviços importados do Coda</b><span>${esc(FONTE)}</span><span class="sp"></span><button type="button" id="voltaDemo">Voltar aos dados de demonstração</button>`;
+  const v=$("#voltaDemo"); if(v) v.onclick=()=>{localStorage.removeItem(KEY);DATA=SEMENTE;FONTE="demo";renderAll();toast("Dados de demonstração restaurados.")};
+}
+
+function renderAll(){renderDemo();renderKpis();renderFeats();renderSeg();renderOrgSelect();renderGrid()}
+
+/* ============================================================ FICHA */
+function closeModal(){$("#modal").innerHTML="";document.removeEventListener("keydown",escKey)}
+function escKey(e){if(e.key==="Escape")closeModal()}
+function modal(html,cls=""){
+  $("#modal").innerHTML=`<div class="ov"><div class="dlg ${cls}" role="dialog" aria-modal="true">${html}</div></div>`;
+  $("#modal .ov").onclick=e=>{if(e.target.classList.contains("ov"))closeModal()};
+  $("#modal").querySelectorAll("[data-x]").forEach(b=>b.onclick=closeModal);
+  document.addEventListener("keydown",escKey);
+}
+
+function openFicha(id){
+  const s=DATA.find(x=>String(x.id)===String(id)); if(!s) return;
+  const t=tipoOf(s), sit=Math.max(0,SITUACOES.findIndex(x=>norm(x)===norm(s.situacao)));
+  const f=(l,v)=>`<div><small>${l}</small><span>${esc(v||"—")}</span></div>`;
+  const notas=CRIT.filter(([k])=>s[k]!==""&&s[k]!=null&&!isNaN(Number(s[k])));
+  const urlSlug=slug(s.nome);
+  const publico=String(s.publico||"").split(/[;,]/).map(x=>x.trim()).filter(Boolean);
+  modal(`
+  <header style="${cssVars(s)}">
+    <span class="ic">${icon(s)}</span>
+    <div><h2>${esc(s.nome)}</h2><p>${esc(s.orgao)}${s.orgaoNome?" · "+esc(s.orgaoNome):""}${s.unidade?" · "+esc(s.unidade):""}</p></div>
+    <button class="x" type="button" data-x aria-label="Fechar">×</button>
+  </header>
+  <div class="body">
+    <div class="ficha">
+      <div><h4>Situação no mapeamento</h4><div class="steps">${SITUACOES.map((x,i)=>`<span class="${i<sit?"done":i===sit?"on":""}">${esc(x)}</span>`).join("")}</div></div>
+      <div class="flds">
+        ${f("Tipo (interação do cidadão)",t)}${f("No BA.GOV",s.noBagov)}
+        ${f("Entidade",s.entidade)}${f("Público-alvo",s.publico)}
+        ${f("Plataforma atual",s.plataforma)}${f("Esfera",s.esfera)}
+        ${f("Digitalizado",s.digitalizado)}${f("Prioridade",prioOf(s))}
+        ${s.demanda||s.demandaFonte?f("Demanda",[s.demanda?Number(s.demanda).toLocaleString("pt-BR"):"",s.demandaFonte].filter(Boolean).join(" · ")):""}
+        ${s.area?f("Área",s.area):""}
+      </div>
+      <div><h4>Descrição</h4><div class="desc">
+        <div><b>1. Objetivo do serviço e como solicitar</b><p>${esc(s.objetivo||"—")}</p></div>
+        <div><b>2. Forma de solicitação</b><p>${esc(s.forma||"—")}</p></div>
+      </div></div>
+      ${notas.length?`<div><h4>Matriz de priorização</h4><div class="notas">${notas.map(([k,l])=>{const v=Math.max(0,Math.min(5,Math.round(Number(s[k]))));return `<div class="nota"><small>${l} · ${v}/5</small><div class="m">${[1,2,3,4,5].map(i=>`<b class="${i<=v?"on":""}"></b>`).join("")}</div></div>`}).join("")}</div></div>`:""}
+      ${s.decisao||s.justificativa||s.barreiras?`<div class="dec">${s.decisao?`<b>${esc(s.decisao)}</b>`:""}${s.barreiras?`<span style="color:var(--muted);font-size:12.5px">Barreiras: ${esc(s.barreiras)}</span>`:""}${s.justificativa?`<span>${esc(s.justificativa)}</span>`:""}</div>`:""}
+      <div>${s.linkGuia?`<a class="lk" href="${esc(href(s.linkGuia))}" target="_blank" rel="noopener noreferrer">Abrir no Guia de Serviços ↗</a>`:`<span style="color:var(--muted);font-size:12.5px">Link do Guia de Serviços ainda não informado.</span>`}</div>
+    </div>
+    <div class="prev">
+      <div class="lab">Como ficaria no ba.gov.br <em>Prévia ilustrativa · não é página oficial</em></div>
+      <div class="browser">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">www.ba.gov.br/servicos/${esc(urlSlug)}</span></div>
+        <div class="gbar"><span>Governo do Estado da Bahia</span><span>Acessibilidade</span></div>
+        <div class="ghdr"><img src="data:image/png;base64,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" alt=""><nav><span>Serviços</span><span>Órgãos</span><span>Notícias</span></nav><span class="ent">Entrar</span></div>
+        <div class="gmain">
+          <div class="gcrumb">Início › Serviços › <b>${esc(s.area||"Serviços")}</b></div>
+          <div class="gcard">
+            <div class="gtop"><span class="gi">${icon(s)}</span><div><p class="geb">${esc(s.orgao)}</p><h3>${esc(s.nome)}</h3><p>${esc(s.orgaoNome||s.orgao)}</p></div></div>
+            <div class="gtags"><span>100% online</span><span class="b">Entre com gov.br</span>${publico.slice(0,2).map(p=>`<span class="b">${esc(p)}</span>`).join("")}</div>
+            <div class="gbtns"><span class="gbtn">Solicitar online →</span><span class="gbtn o">Acompanhar pedido</span></div>
+            <div class="gsec"><h5>O que é</h5><p>${esc(s.objetivo||"")}</p></div>
+            <div class="gsec"><h5>Como funciona</h5><div class="gsteps">
+              <div><b>1</b>Entre com sua conta gov.br</div>
+              <div><b>2</b>Preencha o pedido e anexe os documentos</div>
+              <div><b>3</b>Acompanhe e receba a resposta online</div>
+            </div></div>
+            <div class="gnote">ⓘ Atendimento presencial continua disponível nos postos SAC para quem precisar.</div>
+          </div>
+        </div>
+      </div>
+      <div class="antes"><div><small>Hoje</small>${esc(hoje(s))}</div><span class="s">→</span><div class="dep"><small>No ba.gov.br</small>${esc(amanha(s))}</div></div>
+    </div>
+  </div>`);
+}
+
+/* ============================================================ COMO ALIMENTAR / IMPORTAR */
+function csvModelo(){
+  const head=COLS.map(c=>c[1]);
+  const rows=SEMENTE.map(s=>COLS.map(c=>s[c[0]]??""));
+  return [head,...rows].map(r=>r.map(v=>{v=String(v);return /[",;\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v}).join(",")).join("\n");
+}
+function baixar(nome,txt){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+txt],{type:"text/csv;charset=utf-8"}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+function openComo(){
+  modal(`<header><div><h2>Como alimentar a vitrine a partir do Coda</h2><p>Uma linha por serviço. A vitrine lê as colunas pelo nome, em qualquer ordem; colunas que faltarem ficam em branco.</p></div><button class="x" type="button" data-x aria-label="Fechar">×</button></header>
+  <div class="pad">
+    <h3>Passo a passo</h3>
+    <ol>
+      <li>No Coda, crie uma visão da tabela de serviços (ou da DB-Priorização) só com os serviços que vão para a vitrine.</li>
+      <li>Renomeie ou crie as colunas abaixo (os nomes podem ter ou não acento).</li>
+      <li>Exporte a visão em CSV (menu da tabela › Download as CSV) ou copie as linhas da tabela.</li>
+      <li>Aqui, clique em <b>Importar do Coda</b> e envie o arquivo ou cole o conteúdo.</li>
+    </ol>
+    <h3>Colunas</h3>
+    <table class="cols"><thead><tr><th>Coluna no Coda</th><th>Valores</th></tr></thead><tbody>
+      ${COLS.map(c=>`<tr><td><code>${esc(c[1])}</code></td><td>${esc(c[2])}</td></tr>`).join("")}
+    </tbody></table>
+    <p style="color:var(--muted);font-size:12.5px;margin-top:12px">Só <b>Órgão</b> e <b>Nome do serviço</b> são obrigatórios. Marque <b>Destaque na vitrine = Sim</b> nos serviços que devem aparecer no topo.</p>
+  </div>
+  <footer><button class="btn" type="button" id="dlModelo">Baixar planilha modelo (CSV)</button><span class="sp"></span><button class="btn primary" type="button" id="goImp">Importar agora</button></footer>`,"sm");
+  $("#dlModelo").onclick=()=>baixar("vitrine-servicos-modelo.csv",csvModelo());
+  $("#goImp").onclick=openImp;
+}
+
+function parseCSV(txt){
+  txt=txt.replace(/^﻿/,"");
+  const first=txt.split(/\r?\n/)[0]||"";
+  const sep=(first.match(/\t/g)||[]).length>0?"\t":((first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":",");
+  const rows=[];let row=[],cur="",q=false;
+  for(let i=0;i<txt.length;i++){
+    const c=txt[i];
+    if(q){ if(c==='"'){ if(txt[i+1]==='"'){cur+='"';i++} else q=false } else cur+=c; }
+    else if(c==='"') q=true;
+    else if(c===sep){row.push(cur);cur=""}
+    else if(c==="\n"||c==="\r"){ if(c==="\r"&&txt[i+1]==="\n")i++; row.push(cur);rows.push(row);row=[];cur=""}
+    else cur+=c;
+  }
+  if(cur!==""||row.length){row.push(cur);rows.push(row)}
+  return rows.filter(r=>r.some(v=>v.trim()!==""));
+}
+function mapRows(rows){
+  if(rows.length<2) throw new Error("Não encontrei linhas de dados.");
+  const head=rows[0].map(h=>norm(h).replace(/\s+/g," "));
+  const idx={};
+  COLS.forEach(([k,label,,al])=>{
+    const names=[norm(label),...al];
+    const i=head.findIndex(h=>names.includes(h)); if(i>=0 && !(k in idx)) idx[k]=i;
+  });
+  if(!("nome" in idx)) throw new Error("Falta a coluna “Nome do serviço”.");
+  if(!("orgao" in idx)) throw new Error("Falta a coluna “Órgão”.");
+  const used=new Set();
+  return rows.slice(1).map(r=>{
+    const s={}; COLS.forEach(([k])=>s[k]=k in idx?(r[idx[k]]||"").trim():"");
+    if(!s.nome) return null;
+    const base=s.id||slug(s.orgao+"-"+s.nome); let id=base, n=2; while(used.has(id)) id=base+"-"+(n++); used.add(id); s.id=id;
+    return s;
+  }).filter(Boolean);
+}
+function openImp(){
+  modal(`<header><div><h2>Importar serviços do Coda</h2><p>Envie o CSV exportado do Coda ou cole as linhas copiadas da tabela (com a linha de títulos).</p></div><button class="x" type="button" data-x aria-label="Fechar">×</button></header>
+  <div class="pad">
+    <p><input type="file" id="fCsv" accept=".csv,.tsv,.txt,text/csv"></p>
+    <textarea class="csv" id="tCsv" placeholder="Órgão (sigla),Nome do serviço (exato do Guia),Tipo,…"></textarea>
+    <p style="color:var(--muted);font-size:12.5px">Os dados ficam salvos neste navegador e substituem os de demonstração. Para atualizar, importe de novo.</p>
+  </div>
+  <footer><button class="btn" type="button" id="btnComo2">Ver colunas aceitas</button><span class="sp"></span><button class="btn" type="button" data-x>Cancelar</button><button class="btn primary" type="button" id="doImp">Importar</button></footer>`,"sm");
+  let nomeArq="";
+  $("#fCsv").onchange=e=>{const f=e.target.files[0]; if(!f)return; nomeArq=f.name; f.text().then(t=>$("#tCsv").value=t)};
+  $("#btnComo2").onclick=openComo;
+  $("#doImp").onclick=()=>{
+    try{
+      const itens=mapRows(parseCSV($("#tCsv").value));
+      if(!itens.length) throw new Error("Nenhum serviço com nome preenchido.");
+      DATA=itens; FONTE=`Importado ${nomeArq?"de "+nomeArq+" ":""}em ${new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}`;
+      try{localStorage.setItem(KEY,JSON.stringify({itens,fonte:FONTE}))}catch(e){}
+      UI.org="";UI.extra=null; closeModal(); renderAll(); toast(`${itens.length} serviços importados.`);
+    }catch(e){toast(e.message)}
+  };
+}
+
+/* ============================================================ */
+$("#btnComo").onclick=openComo;
+$("#btnImp").onclick=openImp;
+$("#fOrg").onchange=e=>{UI.org=e.target.value;renderGrid()};
+$("#fPrio").onchange=e=>{UI.prio=e.target.value;renderGrid()};
+$("#fEnt").onchange=e=>{UI.ent=e.target.value;renderGrid()};
+$("#fOrd").onchange=e=>{UI.ord=e.target.value;renderGrid()};
+$("#q").oninput=e=>{UI.q=e.target.value;renderGrid()};
+renderAll();
+const h=location.hash.slice(1); if(h) openFicha(decodeURIComponent(h));
+</script>
+</body>
+</html>
