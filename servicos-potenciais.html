@@ -211,6 +211,12 @@ svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-
 
 /* Como alimentar / importar */
 .dlg.sm{width:min(820px,100%)}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.form2 label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.form2 .full{grid-column:1/-1}
+.form2 input,.form2 select,.form2 textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-weight:400;color:var(--fg)}
+.form2 textarea{min-height:70px;resize:vertical}
+@media (max-width:560px){.form2{grid-template-columns:1fr}}
 .pad{padding:18px 20px}
 .pad h3{margin:16px 0 6px;font-family:var(--f-display);font-size:15px}
 .pad h3:first-child{margin-top:0}
@@ -240,7 +246,7 @@ textarea.csv{width:100%;min-height:160px;font-family:var(--f-mono);font-size:12p
       <a class="btn" href="index.html">Redirecionamentos</a>
       <a class="btn" href="multisites.html">Multisites</a>
       <button class="btn" type="button" id="btnComo">Como alimentar</button>
-      <button class="btn primary" type="button" id="btnImp">Importar do Coda</button>
+      <button class="btn primary" type="button" id="btnImp">+ Adicionar serviços</button>
     </div>
   </div>
 
@@ -407,8 +413,17 @@ function href(u){u=String(u||"").trim(); if(!u)return ""; if(!/^https?:\/\//i.te
 function slug(s){return norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)}
 
 const KEY="vitrine-servicos", KEYM="vitrine-modo";
-let DATA = [], FONTE = "selecao", SELECAO = [], IMPORT = null;
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&Array.isArray(s.itens)&&s.itens.length) IMPORT=s;}catch(e){}
+const KEYX="vitrine-extras";
+let DATA = [], FONTE = "selecao", SELECAO = [], EXTRAS = [];
+try{localStorage.removeItem(KEY)}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEYX)||"[]"); if(Array.isArray(s)) EXTRAS=s;}catch(e){}
+function salvaExtras(){try{localStorage.setItem(KEYX,JSON.stringify(EXTRAS))}catch(e){}}
+function metodologia(){const ids=new Set(EXTRAS.map(s=>String(s.id))); return [...SELECAO.filter(s=>!ids.has(String(s.id))),...EXTRAS];}
+function addExtras(itens){
+  const m=new Map(EXTRAS.map(s=>[String(s.id),s]));
+  itens.forEach(s=>{s._add=1; m.set(String(s.id),s)});
+  EXTRAS=[...m.values()]; salvaExtras();
+}
 const UI={tipo:"todos",org:"",prio:"",ent:"",ord:"prio",q:"",extra:null};
 
 function tipoOf(s){const t=norm(s.tipo); return TIPOS.find(x=>norm(x)===t)||"Presencial"}
@@ -538,21 +553,19 @@ function renderGrid(){
 }
 
 function setModo(m){
-  if(m==="importado"&&!IMPORT) m="selecao";
-  FONTE=m; DATA = m==="demo"?SEMENTE : m==="importado"?IMPORT.itens : SELECAO;
+  if(m!=="demo") m="selecao";
+  FONTE=m; DATA = m==="demo"?SEMENTE : metodologia();
   try{localStorage.setItem(KEYM,m)}catch(e){}
   UI.org="";UI.extra=null;
 }
 function renderDemo(){
   const n=DATA.length;
-  const tabs=[["selecao",`Seleção MGTD (${SELECAO.length})`],["demo",`Demonstração (${SEMENTE.length})`]];
-  if(IMPORT) tabs.push(["importado",`Importados (${IMPORT.itens.length})`]);
+  const tabs=[["selecao",`Serviços da metodologia (${metodologia().length})`],["demo",`Demonstração (${SEMENTE.length})`]];
+  const nx=EXTRAS.length;
   const txt = FONTE==="demo" ? `<span>Exemplos ilustrativos do mapeamento.</span>`
-    : FONTE==="importado" ? `<span>${esc(IMPORT.fonte||"")}</span><button type="button" id="limpaImp">Remover importados</button>`
-    : `<span>Serviços escolhidos da Matriz de Priorização (Coda) em ${SELECAO_DATA}: decisão de seguir, elegíveis, com descrição e ainda não digitais.</span>`;
+    : `<span>Serviços da Matriz de Priorização (Coda) com decisão de seguir, elegíveis e ainda não digitais${nx?` · ${nx} adicionado${nx>1?"s":""} neste navegador`:""}.</span>`;
   $("#demo").innerHTML = `<div class="seg" role="group" aria-label="Conjunto de dados">${tabs.map(([k,l])=>`<button type="button" data-m="${k}" aria-pressed="${FONTE===k}">${l}</button>`).join("")}</div>${txt}<span class="sp"></span>`;
   $("#demo").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{setModo(b.dataset.m);renderAll()});
-  const l=$("#limpaImp"); if(l) l.onclick=()=>{localStorage.removeItem(KEY);IMPORT=null;setModo("selecao");renderAll();toast("Importados removidos.")};
 }
 
 function renderAll(){renderDemo();renderKpis();renderFeats();renderSeg();renderOrgSelect();renderGrid()}
@@ -568,6 +581,7 @@ function modal(html,cls=""){
 }
 
 function openFicha(id){
+  setTimeout(()=>{const b=$("#rmAdd"); if(b) b.onclick=()=>{EXTRAS=EXTRAS.filter(x=>String(x.id)!==String(id)); salvaExtras(); closeModal(); setModo(FONTE); renderAll(); toast("Serviço removido.")}},0);
   const s=DATA.find(x=>String(x.id)===String(id)); if(!s) return;
   const t=tipoOf(s), sit=Math.max(0,SITUACOES.findIndex(x=>norm(x)===norm(s.situacao)));
   const f=(l,v)=>`<div><small>${l}</small><span>${esc(v||"—")}</span></div>`;
@@ -597,6 +611,7 @@ function openFicha(id){
       </div></div>
       ${notas.length?`<div><h4>Matriz de priorização</h4><div class="notas">${notas.map(([k,l])=>{const v=Math.max(0,Math.round(Number(s[k]))), mx=Math.max(5,v);return `<div class="nota"><small>${l} · ${v}</small><div class="m">${Array.from({length:mx},(_,i)=>i+1).map(i=>`<b class="${i<=v?"on":""}"></b>`).join("")}</div></div>`}).join("")}</div></div>`:""}
       ${s.decisao||s.justificativa||s.barreiras?`<div class="dec">${s.decisao?`<b>${esc(s.decisao)}</b>`:""}${s.barreiras?`<span style="color:var(--muted);font-size:12.5px">Barreiras: ${esc(s.barreiras)}</span>`:""}${s.justificativa?`<span>${esc(s.justificativa)}</span>`:""}</div>`:""}
+      ${s._add?`<div class="dec" style="border-color:var(--hibrido)"><b>Adicionado neste navegador</b><span style="color:var(--muted);font-size:12.5px">Fica salvo só aqui. Para entrar no site para todos, envie para a equipe incluir na lista da metodologia.</span><span><button class="btn" type="button" id="rmAdd">Remover este serviço</button></span></div>`:""}
       <div>${s.linkGuia?`<a class="lk" href="${esc(href(s.linkGuia))}" target="_blank" rel="noopener noreferrer">Abrir no Guia de Serviços ↗</a>`:`<span style="color:var(--muted);font-size:12.5px">Link do Guia de Serviços ainda não informado.</span>`}</div>
     </div>
     <div class="prev">
@@ -641,7 +656,7 @@ function openComo(){
     <ol>
       <li>No Coda, abra <b>baseMGTD › Priorização › Tabela</b> (a DB-Priorização). Ela já tem as colunas que a vitrine lê, não precisa mudar nada.</li>
       <li>No menu <b>⋯</b> da própria tabela (não o menu do documento), escolha <b>Baixar como CSV</b>. Também funciona selecionar as linhas, copiar e colar aqui.</li>
-      <li>Aqui, clique em <b>Importar do Coda</b> e envie o arquivo ou cole o conteúdo.</li>
+      <li>Aqui, clique em <b>+ Adicionar serviços › Vários (CSV do Coda)</b> e envie o arquivo ou cole o conteúdo.</li>
     </ol>
     <h3>Colunas</h3>
     <table class="cols"><thead><tr><th>Coluna no Coda</th><th>Valores</th></tr></thead><tbody>
@@ -649,7 +664,7 @@ function openComo(){
     </tbody></table>
     <p style="color:var(--muted);font-size:12.5px;margin-top:12px">Só <b>Órgão</b> e <b>Serviço</b> são obrigatórios. Prioridade e situação saem da <b>Decisão</b> (Seguir para metodologia = Alta, Seguir com ressalvas = Média). Se quiser escolher os destaques, crie a coluna <b>Destaque na vitrine</b> com Sim.</p>
   </div>
-  <footer><button class="btn" type="button" id="dlModelo">Baixar planilha modelo (CSV)</button><span class="sp"></span><button class="btn primary" type="button" id="goImp">Importar agora</button></footer>`,"sm");
+  <footer><button class="btn" type="button" id="dlModelo">Baixar planilha modelo (CSV)</button><span class="sp"></span><button class="btn primary" type="button" id="goImp">Adicionar serviços</button></footer>`,"sm");
   $("#dlModelo").onclick=()=>baixar("vitrine-servicos-modelo.csv",csvModelo());
   $("#goImp").onclick=openImp;
 }
@@ -705,25 +720,53 @@ function mapRows(rows){
   }).filter(Boolean);
 }
 function openImp(){
-  modal(`<header><div><h2>Importar serviços do Coda</h2><p>Envie o CSV exportado do Coda ou cole as linhas copiadas da tabela (com a linha de títulos).</p></div><button class="x" type="button" data-x aria-label="Fechar">×</button></header>
+  const opt=(id,arr)=>`<select id="${id}">${arr.map(v=>`<option>${v}</option>`).join("")}</select>`;
+  modal(`<header><div><h2>Adicionar serviços</h2><p>Os serviços entram na aba “Serviços da metodologia”.</p></div><button class="x" type="button" data-x aria-label="Fechar">×</button></header>
   <div class="pad">
-    <p><input type="file" id="fCsv" accept=".csv,.tsv,.txt,text/csv"></p>
-    <textarea class="csv" id="tCsv" placeholder="Órgão (sigla),Nome do serviço (exato do Guia),Tipo,…"></textarea>
-    <p><label><input type="checkbox" id="soPot" checked> Mostrar só os potenciais (tira \u201cNão seguir\u201d, não elegíveis e já digitalizados)</label></p>
-    <p style="color:var(--muted);font-size:12.5px">Os dados ficam salvos neste navegador, numa aba \u201cImportados\u201d. A Seleção MGTD e a Demonstração continuam disponíveis. Para atualizar, importe de novo.</p>
+    <div class="seg" role="group" style="margin-bottom:14px"><button type="button" data-a="form" aria-pressed="true">Um serviço</button><button type="button" data-a="csv" aria-pressed="false">Vários (CSV do Coda)</button></div>
+    <div id="aForm" class="form2">
+      <label>Órgão*<input id="nOrg" placeholder="Ex.: SAEB/SUPREV"></label>
+      <label>Serviço (nome do Guia)*<input id="nNome"></label>
+      <label>Tipo${opt("nTipo",TIPOS)}</label>
+      <label>No BA.GOV${opt("nBa",["Não","Informativo","Agendamento","Serviço","Sim"])}</label>
+      <label>Entidade${opt("nEnt",["PF","PJ","PF/PJ"])}</label>
+      <label>Público-alvo<input id="nPub" placeholder="Cidadão; Servidor público; Empresa"></label>
+      <label>Plataforma atual<input id="nPlat" placeholder="Balcão do SAC, SEI, e-mail…"></label>
+      <label>Prioridade${opt("nPrio",["Alta","Média","Baixa","A confirmar"])}</label>
+      <label class="full">1. Objetivo do serviço e como solicitar<textarea id="nObj"></textarea></label>
+      <label class="full">2. Forma de solicitação<textarea id="nForma"></textarea></label>
+      <label>Link no Guia de Serviços<input id="nLink" placeholder="https://servicos.ba.gov.br/…"></label>
+      <label>Destaque na vitrine${opt("nDest",["Não","Sim"])}</label>
+    </div>
+    <div id="aCsv" hidden>
+      <p><input type="file" id="fCsv" accept=".csv,.tsv,.txt,text/csv"></p>
+      <textarea class="csv" id="tCsv" placeholder="Cole aqui as linhas copiadas da DB-Priorização (com a linha de títulos)"></textarea>
+      <p><label><input type="checkbox" id="soPot" checked> Só os potenciais (tira “Não seguir”, não elegíveis e já digitalizados)</label></p>
+      <p><button class="btn" type="button" id="btnComo2">Ver colunas aceitas</button></p>
+    </div>
+    <p style="color:var(--muted);font-size:12.5px;margin-bottom:0">O que você adiciona aqui fica salvo neste navegador. Para que apareça no site para todos, mande os serviços para a equipe incluir na lista da metodologia.</p>
   </div>
-  <footer><button class="btn" type="button" id="btnComo2">Ver colunas aceitas</button><span class="sp"></span><button class="btn" type="button" data-x>Cancelar</button><button class="btn primary" type="button" id="doImp">Importar</button></footer>`,"sm");
-  let nomeArq="";
-  $("#fCsv").onchange=e=>{const f=e.target.files[0]; if(!f)return; nomeArq=f.name; f.text().then(t=>$("#tCsv").value=t)};
+  <footer><span class="sp"></span><button class="btn" type="button" data-x>Cancelar</button><button class="btn primary" type="button" id="doImp">Adicionar</button></footer>`,"sm");
+  let modo="form";
+  $("#modal").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{modo=b.dataset.a;$("#modal").querySelectorAll("[data-a]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#aForm").hidden=modo!=="form";$("#aCsv").hidden=modo!=="csv"});
+  $("#fCsv").onchange=e=>{const f=e.target.files[0]; if(!f)return; f.text().then(t=>$("#tCsv").value=t)};
   $("#btnComo2").onclick=openComo;
   $("#doImp").onclick=()=>{
     try{
-      let itens=mapRows(parseCSV($("#tCsv").value)); const total=itens.length;
-      if($("#soPot").checked) itens=itens.filter(potencial);
-      if(!itens.length) throw new Error(total?`Nenhum dos ${total} serviços passou no filtro de potenciais.`:"Nenhum serviço com nome preenchido.");
-      IMPORT={itens,fonte:`Importado ${nomeArq?"de "+nomeArq+" ":""}em ${new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}`};
-      try{localStorage.setItem(KEY,JSON.stringify(IMPORT))}catch(e){}
-      setModo("importado"); closeModal(); renderAll(); toast(`${itens.length} serviços importados${itens.length<total?` (de ${total} linhas)`:""}.`);
+      let itens,total;
+      if(modo==="form"){
+        const v=id=>$("#"+id).value.trim();
+        if(!v("nOrg")||!v("nNome")) throw new Error("Preencha Órgão e Serviço.");
+        const s={}; COLS.forEach(([k])=>s[k]="");
+        Object.assign(s,{orgao:v("nOrg"),nome:v("nNome"),tipo:v("nTipo"),noBagov:v("nBa"),entidade:v("nEnt"),publico:v("nPub"),plataforma:v("nPlat"),prioridade:v("nPrio"),objetivo:v("nObj"),forma:v("nForma"),linkGuia:v("nLink"),destaque:v("nDest"),esfera:"Estadual",digitalizado:"Não"});
+        ajusta(s); s.id="add-"+slug(s.orgao+"-"+s.nome); itens=[s]; total=1;
+      }else{
+        itens=mapRows(parseCSV($("#tCsv").value)); total=itens.length;
+        if($("#soPot").checked) itens=itens.filter(potencial);
+        if(!itens.length) throw new Error(total?`Nenhum dos ${total} serviços passou no filtro de potenciais.`:"Nenhum serviço com nome preenchido.");
+      }
+      addExtras(itens); setModo("selecao"); closeModal(); renderAll();
+      toast(`${itens.length} serviço${itens.length>1?"s":""} adicionado${itens.length>1?"s":""}${itens.length<total?` (de ${total} linhas)`:""}.`);
     }catch(e){toast(e.message)}
   };
 }
