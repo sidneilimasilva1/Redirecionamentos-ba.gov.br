@@ -409,6 +409,7 @@ function tipoOf(s){const t=norm(s.tipo); return TIPOS.find(x=>norm(x)===t)||"Pre
 function cssVars(s){const c=TIPO_CSS[tipoOf(s)]; return `--tc:var(--${c});--tcs:var(--${c}-soft)`}
 function prioOf(s){const p=norm(s.prioridade); return Object.keys(PRIO).find(x=>norm(x)===p)||(yes(s.aConfirmar)?"A confirmar":"Média")}
 function noBa(s){const v=norm(s.noBagov); return v==="sim"||v==="servico"}
+function peso(s){return (Number(s.demanda)||0)*10+(s.objetivo?5:0)}
 function score(s){return CRIT.reduce((a,[k])=>a+(Number(s[k])||0),0)}
 function nota(s){const v=CRIT.map(([k])=>Number(s[k])).filter(n=>!isNaN(n)&&String(n)!=="" ); return v}
 
@@ -434,8 +435,8 @@ const icon = s => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[no
 
 /* Como ficaria no ba.gov.br: texto "amanhã" por tipo */
 function amanha(s){
-  if(noBa(s)) return "Já está no ba.gov.br";
   const t=tipoOf(s);
+  if(noBa(s)) return t==="Digital"?"Já está no ba.gov.br":"Já tem página no ba.gov.br; falta o pedido online";
   if(t==="Presencial") return "Pedido online, com acompanhamento, sem ir ao balcão";
   if(t==="SEI") return "Formulário simples no ba.gov.br, sem peticionamento no SEI";
   if(t==="Híbrido") return "Etapas digitais reunidas num só lugar";
@@ -456,7 +457,7 @@ function filtered(){
     return true;
   });
   const by={
-    prio:(a,b)=>PRIO[prioOf(b)]-PRIO[prioOf(a)] || score(b)-score(a) || (Number(b.demanda)||0)-(Number(a.demanda)||0) || a.nome.localeCompare(b.nome,"pt-BR"),
+    prio:(a,b)=>PRIO[prioOf(b)]-PRIO[prioOf(a)] || peso(b)-peso(a) || score(b)-score(a) || a.nome.localeCompare(b.nome,"pt-BR"),
     dem:(a,b)=>(Number(b.demanda)||0)-(Number(a.demanda)||0) || PRIO[prioOf(b)]-PRIO[prioOf(a)],
     org:(a,b)=>String(a.orgao).localeCompare(b.orgao,"pt-BR")||a.nome.localeCompare(b.nome,"pt-BR"),
     nome:(a,b)=>a.nome.localeCompare(b.nome,"pt-BR")
@@ -495,7 +496,7 @@ function renderKpis(){
 
 function renderFeats(){
   let f=DATA.filter(s=>yes(s.destaque));
-  if(!f.length){const seen=new Set(); f=[...DATA].filter(s=>!noBa(s)).sort((a,b)=>PRIO[prioOf(b)]-PRIO[prioOf(a)]||score(b)-score(a)||(Number(b.volume)||0)-(Number(a.volume)||0)).filter(s=>!seen.has(s.orgao)&&seen.add(s.orgao));}
+  if(!f.length){const seen=new Set(); f=[...DATA].filter(s=>!(noBa(s)&&tipoOf(s)==="Digital")&&s.objetivo).sort((a,b)=>PRIO[prioOf(b)]-PRIO[prioOf(a)]||peso(b)-peso(a)||score(b)-score(a)).filter(s=>!seen.has(s.orgao)&&seen.add(s.orgao));}
   f=f.slice(0,3);
   $("#secFeat").hidden=!f.length;
   $("#feats").innerHTML=f.map(s=>`<button class="feat" type="button" data-id="${esc(s.id)}">
@@ -662,12 +663,12 @@ function ajusta(s){
   s.forma=String(s.forma||"").replace(/\s*\[servicos\.ba\.gov\.br\]/g,"").trim();
   const dec=norm(s.decisao);
   if(!s.prioridade) s.prioridade = dec==="seguir para metodologia"?"Alta": dec==="seguir com ressalvas"?"Média": dec==="nao seguir"?"Baixa":"A confirmar";
-  if(!s.situacao) s.situacao = noBa(s)?"No ba.gov.br": dec.startsWith("seguir")?"Aprovado": (s.elegibilidade||s.decisao)?"Em priorização":"Mapeado";
+  if(!s.situacao) s.situacao = noBa(s)&&tipoOf(s)==="Digital"?"No ba.gov.br": dec.startsWith("seguir")?"Aprovado": (s.elegibilidade||s.decisao)?"Em priorização":"Mapeado";
   if(!s.plataforma){const t=norm(s.tipo); s.plataforma = t==="sei"?"Peticionamento no SEI": t==="presencial"?"Atendimento presencial / e-mail": t==="digital"?"Sistema online do órgão": t==="hibrido"?"Etapas online e presenciais":"";}
   if(!s.esfera && s.localidade) s.esfera="";
 }
 function potencial(s){const d=norm(s.decisao),e=norm(s.elegibilidade),t=norm(s.tipoServico);
-  return d!=="nao seguir" && e!=="nao" && !yes(s.digitalizado) && !noBa(s) && (!t || t==="servico ao cidadao" || t==="servico ao servidor");}
+  return d!=="nao seguir" && e!=="nao" && !yes(s.digitalizado) && (!t || t==="servico ao cidadao" || t==="servico ao servidor");}
 function mapRows(rows){
   if(rows.length<2) throw new Error("Não encontrei linhas de dados.");
   const head=rows[0].map(h=>norm(h).replace(/\s+/g," "));
@@ -692,7 +693,7 @@ function openImp(){
   <div class="pad">
     <p><input type="file" id="fCsv" accept=".csv,.tsv,.txt,text/csv"></p>
     <textarea class="csv" id="tCsv" placeholder="Órgão (sigla),Nome do serviço (exato do Guia),Tipo,…"></textarea>
-    <p><label><input type="checkbox" id="soPot" checked> Mostrar só os potenciais (tira \u201cNão seguir\u201d, não elegíveis, já digitalizados ou já no BA.GOV)</label></p>
+    <p><label><input type="checkbox" id="soPot" checked> Mostrar só os potenciais (tira \u201cNão seguir\u201d, não elegíveis e já digitalizados)</label></p>
     <p style="color:var(--muted);font-size:12.5px">Os dados ficam salvos neste navegador e substituem os de demonstração. Para atualizar, importe de novo.</p>
   </div>
   <footer><button class="btn" type="button" id="btnComo2">Ver colunas aceitas</button><span class="sp"></span><button class="btn" type="button" data-x>Cancelar</button><button class="btn primary" type="button" id="doImp">Importar</button></footer>`,"sm");
